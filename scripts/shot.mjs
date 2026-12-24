@@ -4,6 +4,7 @@
 // The window is hidden (transparent, no focus) unless --visible. CSS animations are off unless --motion.
 // Scenarios live in scripts/shots/<name>.mjs. The app runs with a fresh data folder
 // and a scripted AI (WORDELIA_MOCK_AI=1), so it never touches the user's books or AI.
+// The exit code is not 0 when the scenario fails.
 import { _electron as electron } from '@playwright/test'
 import { cp, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -88,6 +89,8 @@ try {
   const mod = await import(pathToFileURL(resolve(`scripts/shots/${scenario}.mjs`)).href)
   await mod.default({ app, page, shot, openBook, book, work })
 } catch (err) {
+  // Not process.exit(): the error screenshot and the cleanup below must still run.
+  process.exitCode = 1
   console.error(err)
   await shot('error')
 } finally {

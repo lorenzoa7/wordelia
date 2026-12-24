@@ -33,6 +33,20 @@ npm run dist         # Windows installer to release/ (local only, not in git)
 - A scenario that fails at first and passes alone is reported as unstable. Make it stable (wait for a condition, not a fixed time) instead of ignoring it.
 - CI (`.github/workflows/ci.yml`) runs the types, the unit tests and all scenarios on each push to main and on each pull request. A release tag builds the installer only when these checks pass.
 
+## Cloud sessions (Linux)
+
+A cloud container has no screen. Use `xvfb-run` for each command that starts the app.
+
+```bash
+npm ci
+npx install-electron   # npm ci does not download the Electron binary
+xvfb-run -a -s "-screen 0 1920x1080x24" npm run shot -- book
+xvfb-run -a -s "-screen 0 1920x1080x24" node scripts/shot.mjs graph --visible
+```
+
+- Use `--visible` when a scenario waits for something that moves, for example the map in `graph`. Under xvfb, the hidden window gets about 1 frame each second, and the scenario fails with a timeout. The visible window gets 60.
+- `npm run e2e` has no `--visible` flag. Set `WORDELIA_E2E_VISIBLE=1` before the command.
+
 ## Releases
 
 Installers go to GitHub Releases, never into git. To release: change `version` in `package.json`, add a section to `CHANGELOG.md`, commit, and push a tag `vX.Y.Z`. The workflow `.github/workflows/release.yml` builds and publishes the installer.

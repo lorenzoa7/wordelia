@@ -396,6 +396,7 @@ This file is the source of truth for progress. Update it after each task. Mark a
 - [x] End-to-end scenarios run with a hidden window (transparent, no focus) and with CSS animations off
 - [x] `npm run e2e` runs 4 scenarios at the same time (about 2 minutes instead of 7); `--changed` runs only the scenarios for the changed files; a failed scenario runs once more alone and is reported as unstable when it passes
 - [x] CI on GitHub (`ci.yml`): types, unit tests and all scenarios in three parts on clean Windows machines, for each push to main and each pull request; a release tag builds the installer only after these checks
+- [x] `scripts/shot.mjs` ends with exit code 1 when a scenario fails; `CLAUDE.md` tells how to run the app in a cloud session (Linux, xvfb)
 
 ## Later (not in version 1)
 
